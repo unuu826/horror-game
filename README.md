@@ -208,4 +208,29 @@ python -m PyInstaller --onefile --windowed --name EscapeTheHouse main.py
 | Дуу гарахгүй | Тоглоом дуугүй ажиллана; дууны төхөөрөмжөө шалга |
 | Удаан ажиллаж байна | `settings.py` дотор `TILE`-ийг багасга (24) |
 | `check_game.py` FAIL | `LEVEL_CONFIGS`-д буруу тоо орсон — `w`×`h` нь `depth`-тэй зохицож байгаа эсэхийг шалга |
+
+## 13. Вэб хувилбар (хөтөч дээр тоглох)
+
+Тоглоом нь Pygame-ийн `main.py`-г хэвээр ашиглаад, pygbag-аар
+WebAssembly болж хөтөч дээр ажиллана (гол loop нь `async def run`,
+кадр бүрд `await asyncio.sleep(0)` хийнэ — ширээний Python дээр ч мөн адил).
+
+```bash
+python -m pip install pygbag
+./build_web.sh
+```
+
+`web/` фолдерт `index.html`, `escape-the-house.apk`, `favicon.png` үүснэ.
+Локалаар үзэх:
+
+```bash
+python3 -m http.server 8123 --directory web
+# хөтчөөр: http://127.0.0.1:8123/
+```
+
+**Vercel:** репог import хийхэд `vercel.json` нь `outputDirectory: web`,
+хоосон build command-той тул нэмэлт тохиргоогүйгээр шууд deploy хийнэ
+(Framework Preset: **Other**). Анх нээхэд нэг удаа товших шаардлагатай —
+хөтөч дууны "user media engagement" unlock хийдэг.
+
 # horror-game

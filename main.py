@@ -8,6 +8,7 @@
 удирдаж, тоглогч, мангас, камер, дуу, гэрлийг нэг дор ажиллуулна.
 """
 
+import asyncio
 import math
 import random
 
@@ -149,7 +150,9 @@ class Game:
     # ------------------------------------------------------------------
     # Үндсэн давталт
     # ------------------------------------------------------------------
-    def run(self):
+    async def run(self):
+        # pygbag (вэб хувилбар) шаарддаг: кадр бүрийн төгсгөлд удирдлагыг
+        # хөтөч рүү буцаана. Ширээний Python дээр ч зөв ажиллана.
         while self.running:
             dt = min(self.clock.tick(FPS) / 1000.0, 0.05)
             self.t += dt
@@ -157,6 +160,7 @@ class Game:
             self.update(dt)
             self.draw()
             pygame.display.flip()
+            await asyncio.sleep(0)
         pygame.quit()
 
     def handle_events(self):
@@ -908,8 +912,7 @@ class Game:
 # ЭХЛҮҮЛЭХ
 # ----------------------------------------------------------------------
 def main():
-    game = Game()
-    game.run()
+    asyncio.run(Game().run())
 
 
 if __name__ == "__main__":
