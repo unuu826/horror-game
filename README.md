@@ -208,3 +208,4 @@ python -m PyInstaller --onefile --windowed --name EscapeTheHouse main.py
 | Дуу гарахгүй | Тоглоом дуугүй ажиллана; дууны төхөөрөмжөө шалга |
 | Удаан ажиллаж байна | `settings.py` дотор `TILE`-ийг багасга (24) |
 | `check_game.py` FAIL | `LEVEL_CONFIGS`-д буруу тоо орсон — `w`×`h` нь `depth`-тэй зохицож байгаа эсэхийг шалга |
+# horror-game
