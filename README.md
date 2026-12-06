@@ -220,7 +220,15 @@ python -m pip install pygbag
 ./build_web.sh
 ```
 
-`web/` фолдерт `index.html`, `escape-the-house.apk`, `favicon.png` үүснэ.
+`web/` фолдерт `index.html`, `escape-the-house.apk`, `favicon.png`, мөн
+`web/cdn/` дотор pygbag-ийн Python runtime (`pythons.js`, `cpython312/main.js`,
+`main.wasm`, `main.data`, pygame-ce wheel, багцын индекс — нийт ~21MB) үүснэ.
+Скрипт нь `index.html` доторх `https://pygame-web.github.io/cdn/0.9.3/` хаягуудыг
+`cdn/0.9.3/` болгож эргүүлдэг тул тоглоом **гадаад CDN-ээс хамаарахгүй**: runtime
+бүхэлдээ өөрийн хост дээрээс нэг origin-оос татагдана. Скрипт мөн runtime-ийн
+`cpythonrc.py` дотор `PYGPI`-г өөрийн `/cdn/` руу заадаг тул багцын индекс,
+pygame-ce wheel хүртэл гадаад CDN-ээс татахгүй. Runtime аль хэдийн байвал
+дахин татахгүй; pygbag шинэчлэгдсэн бол `./build_web.sh --refresh-runtime`.
 Локалаар үзэх:
 
 ```bash
